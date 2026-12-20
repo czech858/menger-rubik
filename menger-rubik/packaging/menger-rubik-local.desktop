@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Menger Rubik
+GenericName=Fractal Rubik's Cube
+Comment=Rubik's cube built from iterated Menger sponges, rendered in Kitty
+Exec=env LIBGL_ALWAYS_SOFTWARE=1 kitty --class menger-rubik -e env -u LIBGL_ALWAYS_SOFTWARE /usr/games/menger-rubik
+Icon=menger-rubik
+Terminal=false
+Categories=Game;LogicGame;
+Keywords=rubik;menger;fractal;sponge;3d;opengl;
+StartupNotify=true

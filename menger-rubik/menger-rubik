@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Executable launcher for Menger Rubik (development tree).
+set -euo pipefail
+here="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+cd "$here"
+if [[ ! -x .venv/bin/python ]]; then
+    printf 'Virtualenv missing; run %s/scripts/setup.sh first.\n' "$here" >&2
+    exit 1
+fi
+exec .venv/bin/python -m mengercube --config "$here/config.json" "$@"

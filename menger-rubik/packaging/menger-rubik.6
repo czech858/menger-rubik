@@ -1,0 +1,80 @@
+.TH MENGER-RUBIK 6 "20 December 2026" "menger-rubik 0.1.0" "Games Manual"
+.SH NAME
+menger-rubik \- Rubik's cube made of Menger sponges, rendered in Kitty
+.SH SYNOPSIS
+.B menger-rubik
+.RI [ options ]
+.SH DESCRIPTION
+.B menger-rubik
+is a Rubik's cube whose 26 cubies are generalized Menger sponges.  The scene
+is rendered with OpenGL into an off-screen buffer and displayed through the
+Kitty terminal graphics protocol.  The sponge's formal parameters (iteration
+depth, subdivision, removal threshold and gap) can be edited while playing.
+.PP
+The game needs a terminal that supports the Kitty graphics protocol, and an
+OpenGL 2.1 (or newer) driver reachable through EGL.
+.SH OPTIONS
+.TP
+.B \-\-config \fIfile\fR
+Read and write settings from
+.IR file .
+The default is
+.IR $XDG_CONFIG_HOME/menger-rubik/config.json .
+.TP
+.B \-\-png \fIpath\fR
+Render one frame to a PNG file and exit instead of starting the game.
+.TP
+.B \-\-cols \fIn\fR, \fB\-\-rows \fIn\fR
+Terminal size used for
+.BR \-\-png .
+.TP
+.B \-\-iterations \fIk\fR
+Menger iteration depth.
+.TP
+.B \-\-divisions \fIn\fR
+Subdivision per axis (odd).
+.TP
+.B \-\-threshold \fIt\fR
+Remove cells with at least this many centre-band coordinates.
+.TP
+.B \-\-gap \fIg\fR
+Visual gap between child cubes.
+.TP
+.B \-\-scramble \fIn\fR, \fB\-\-turns \fInotation\fR
+Scramble or apply moves before a
+.B \-\-png
+snapshot.
+.TP
+.B \-\-force
+Start even if Kitty is not detected.
+.SH CONTROLS
+.TP
+.B Arrow keys
+Left/right turn the selected face, up/down choose a face.
+.TP
+.B U D L R F B
+Select a face.
+.TP
+.B Mouse
+Drag the cube to swivel a layer, drag the background to orbit, wheel to zoom.
+.TP
+.B S, R, Z
+Scramble, reset, undo.
+.TP
+.B TAB
+Open the Menger parameter editor.
+.TP
+.B H, Q
+Help, quit.
+.SH FILES
+.TP
+.I $XDG_CONFIG_HOME/menger-rubik/config.json
+Persistent settings and Menger parameters.
+.SH ENVIRONMENT
+.TP
+.B PYOPENGL_PLATFORM
+Set to
+.B egl
+by the program before PyOpenGL is imported.
+.SH SEE ALSO
+.BR kitty (1)
